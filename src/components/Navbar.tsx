@@ -17,6 +17,7 @@ const links = [
   { to: '/reviews',    label: 'Reviews' },
   { to: '/pricing',    label: 'Pricing' },
   { to: '/resources',  label: 'Resources' },
+  { to: '/past-papers', label: 'Past Papers' },
 ]
 
 export default function Navbar({ onLogin, onSignup, userName, isAdmin, onLogout }: Props) {

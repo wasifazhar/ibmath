@@ -26,6 +26,7 @@ export default function Footer() {
               <li><Link to="/curriculum" id="footer-link-curriculum">Curriculum</Link></li>
               <li><Link to="/pricing"    id="footer-link-pricing">Pricing</Link></li>
               <li><Link to="/reviews"    id="footer-link-testimonials">Reviews</Link></li>
+              <li><Link to="/past-papers" id="footer-link-past-papers">Past Papers</Link></li>
               <li><Link to="/pricing"    id="footer-link-contact">Book a Session</Link></li>
             </ul>
           </div>
