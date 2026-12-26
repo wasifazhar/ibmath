@@ -1,6 +1,7 @@
 import { Download, FileText, FolderOpen, Search } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import PageHeader from '../components/PageHeader'
+import { STATIC_PAST_PAPERS } from '../data/pastPapers'
 
 const rawApiUrl = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_REACT_APP_BASE_URL || "https://backend-olive-alpha-20.vercel.app"
 const API_BASE_URL = rawApiUrl.replace(/\/+$/, '')
@@ -134,9 +135,17 @@ export default function PastPapersPage() {
         const res = await fetch(`${API_BASE_URL}/api/resources`)
         if (!res.ok) throw new Error('Failed to fetch past papers')
         const data = await res.json()
-        setResources(data.resources || [])
+        const apiResources: ResourceItem[] = data.resources || []
+        const seen = new Set(apiResources.map(r => `${r.title.trim().toLowerCase()}|${(r.subject ?? '').trim().toLowerCase()}`))
+        const merged = [
+          ...apiResources,
+          ...STATIC_PAST_PAPERS.filter(p => !seen.has(`${p.title.trim().toLowerCase()}|${p.subject.trim().toLowerCase()}`)),
+        ]
+        setResources(merged)
       } catch (err: any) {
-        setError(err.message)
+        // Static Drive-hosted papers still show if the API is down.
+        setResources(STATIC_PAST_PAPERS)
+        if (STATIC_PAST_PAPERS.length === 0) setError(err.message)
       } finally {
         setLoading(false)
       }
